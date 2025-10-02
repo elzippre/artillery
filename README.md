@@ -12,3 +12,7 @@ pip install -r requirements.txt
 - Run ai_train.py, read the calculated vaules for player 1
 - Enter the values in game GUI
 - WIN!!!
+
+## Optional
+
+- Remove terrain.yaml to regenerate terrain
