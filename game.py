@@ -147,9 +147,16 @@ class InputBox:
 
 def draw_scene(p1, p2, traj=None, impact=None):
     screen.fill(SKY_COLOR)
-    # draw terrain
-    for x in range(WIDTH-1):
-        pygame.draw.line(screen, GROUND_COLOR, (x, terrain[x]), (x+1, terrain[x+1]))
+    # build polygon points along the terrain and down to the bottom of the screen
+    poly = [(x, int(terrain[x])) for x in range(WIDTH)]
+    poly.append((WIDTH-1, HEIGHT))
+    poly.append((0, HEIGHT))
+    # fill area under the terrain line
+    pygame.draw.polygon(screen, GROUND_COLOR, poly)
+    # optionally draw the terrain top line for visibility
+    line_points = [(x, int(terrain[x])) for x in range(0, WIDTH, 1)]
+    pygame.draw.lines(screen, (0,0,0), False, line_points, 1)
+
     p1.draw(screen)
     p2.draw(screen)
     if traj:

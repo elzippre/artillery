@@ -1,4 +1,5 @@
 # ai_train.py
+# Repository: https://github.com/elzippre/artillery
 import math
 import random
 import numpy as np
